@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MathRush.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,32" Spacing="22">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="MATH RUSH" FontSize="34" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                <Label Text="Treine cálculo mental em partidas rápidas." FontSize="16" TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" Padding="20">
+                <Border.StrokeShape><RoundRectangle CornerRadius="22" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="1. Escolha a operação" FontSize="18" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button x:Name="BtnAdicao" Grid.Row="0" Grid.Column="0" Text="+" FontSize="25" Clicked="Operacao_Clicked" CommandParameter="+" />
+                        <Button x:Name="BtnSubtracao" Grid.Row="0" Grid.Column="1" Text="−" FontSize="25" Clicked="Operacao_Clicked" CommandParameter="-" />
+                        <Button x:Name="BtnMultiplicacao" Grid.Row="0" Grid.Column="2" Text="×" FontSize="25" Clicked="Operacao_Clicked" CommandParameter="×" />
+                        <Button x:Name="BtnDivisao" Grid.Row="1" Grid.Column="0" Text="÷" FontSize="25" Clicked="Operacao_Clicked" CommandParameter="÷" />
+                        <Button x:Name="BtnMisto" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="MISTO" Clicked="Operacao_Clicked" CommandParameter="Misto" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" Padding="20">
+                <Border.StrokeShape><RoundRectangle CornerRadius="22" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="2. Escolha a dificuldade" FontSize="18" FontAttributes="Bold" />
+                    <RadioButton x:Name="RbFacil" GroupName="Dificuldade" Content="Fácil · números de 1 a 10" IsChecked="True" />
+                    <RadioButton x:Name="RbMedio" GroupName="Dificuldade" Content="Médio · números de 1 a 50" />
+                    <RadioButton x:Name="RbDificil" GroupName="Dificuldade" Content="Difícil · números de 1 a 100" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" Padding="16">
+                <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Label Text="⚡" FontSize="24" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Você terá 30 segundos por questão. Respostas rápidas rendem mais pontos." TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Button Text="INICIAR DESAFIO" FontSize="17" FontAttributes="Bold" Clicked="Iniciar_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

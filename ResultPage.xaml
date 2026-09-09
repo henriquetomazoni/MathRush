@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MathRush.ResultPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Resultado">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,36" Spacing="20">
+            <Label x:Name="LblIcone" Text="🏆" FontSize="64" HorizontalTextAlignment="Center" />
+            <Label Text="DESAFIO CONCLUÍDO" FontSize="27" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <Label x:Name="LblResumoModo" Text="Modo misto · Médio" TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
+
+            <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" Padding="24">
+                <Border.StrokeShape><RoundRectangle CornerRadius="26" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="PONTUAÇÃO FINAL" FontSize="12" TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="LblPontuacao" Text="0" FontSize="42" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="LblClassificacao" Text="Excelente desempenho!" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Border BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" Padding="12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                    <VerticalStackLayout><Label Text="Acertos" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center"/><Label x:Name="LblAcertos" Text="0" FontSize="23" FontAttributes="Bold" HorizontalTextAlignment="Center"/></VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" Padding="12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                    <VerticalStackLayout><Label Text="Erros" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center"/><Label x:Name="LblErros" Text="0" FontSize="23" FontAttributes="Bold" HorizontalTextAlignment="Center"/></VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" Padding="12">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                    <VerticalStackLayout><Label Text="Melhor sequência" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center"/><Label x:Name="LblSequencia" Text="0" FontSize="23" FontAttributes="Bold" HorizontalTextAlignment="Center"/></VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="JOGAR NOVAMENTE" FontAttributes="Bold" Clicked="JogarNovamente_Clicked" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

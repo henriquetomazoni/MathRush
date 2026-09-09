@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MathRush.GamePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Desafio">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="LblQuestao" Text="Questão 1 de 10" FontSize="20" FontAttributes="Bold" />
+                    <Label x:Name="LblModo" Text="Adição · Fácil" TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource SurfaceLight}" StrokeThickness="0" Padding="12,8">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <Label x:Name="LblPontuacao" Text="0 pts" FontAttributes="Bold" TextColor="{StaticResource Accent}" />
+                </Border>
+            </Grid>
+
+            <ProgressBar x:Name="BarraQuestoes" Progress="0.1" ProgressColor="{StaticResource Primary}" />
+
+            <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" Padding="26" Margin="0,8,0,0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="26" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="18">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="TEMPO" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="LblTempo" Grid.Column="1" Text="30s" FontSize="18" FontAttributes="Bold" />
+                    </Grid>
+                    <ProgressBar x:Name="BarraTempo" Progress="1" ProgressColor="{StaticResource Accent}" />
+                    <Label x:Name="LblPergunta" Text="8 + 4 = ?" FontSize="44" FontAttributes="Bold" HorizontalTextAlignment="Center" Margin="0,18" />
+                    <Border BackgroundColor="{StaticResource Background}" Stroke="{StaticResource SurfaceLight}" StrokeThickness="1" Padding="10,2">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                        <Entry x:Name="TxtResposta" Placeholder="Digite a resposta" Keyboard="Numeric" FontSize="24" HorizontalTextAlignment="Center" ReturnType="Done" Completed="Resposta_Completed" />
+                    </Border>
+                    <Button x:Name="BtnResponder" Text="CONFIRMAR RESPOSTA" Clicked="Responder_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="LblFeedback" Text="" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Center" MinimumHeightRequest="52" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border BackgroundColor="{StaticResource Surface}" StrokeThickness="0" Padding="14">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="ACERTOS" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="LblAcertos" Text="0" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" StrokeThickness="0" Padding="14">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="18" /></Border.StrokeShape>
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="SEQUÊNCIA" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        <Label x:Name="LblSequencia" Text="0" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
